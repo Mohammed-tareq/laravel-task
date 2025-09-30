@@ -30,7 +30,7 @@ class LoginRequest extends FormRequest
             'email' => ['required', 'string', 'email'],
             'password' => ['required', 'string'],
             'remember' => ['boolean'],
-            'avatar' => ['im', 'nullable'],
+            'avatar' =>  ['nullable','image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048']
         ];
     }
 

@@ -27,6 +27,9 @@ class ProfileController extends Controller
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
         $request->user()->fill($request->validated());
+        if($request->hasFile('avatar')) {
+            $request->user()->avatar = $request->file('avatar')->store('avatars', 'public');
+        }
 
         if ($request->user()->isDirty('email')) {
             $request->user()->email_verified_at = null;
