@@ -18,6 +18,6 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::resource('users',AdminController::class);
+Route::resource('users',AdminController::class)->middleware('auth','admin');
 
 require __DIR__.'/auth.php';

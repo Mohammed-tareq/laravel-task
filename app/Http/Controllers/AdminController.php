@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class AdminController extends Controller
@@ -13,7 +14,9 @@ class AdminController extends Controller
      */
     public function index()
     {
-        $users = User::orderBy('id', 'desc')->get();
+        $userLogged = Auth::user()->id;
+
+        $users = User::orderBy('id', 'desc')->where('id', '!=', $userLogged)->get();
         return view('admin.index', compact('users'));
     }
 
@@ -50,22 +53,20 @@ class AdminController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show( $id)
     {
         $user = User::findOrFail($id);
         return view('admin.show', compact('user'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
 
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy( $id)
     {
-        //
+        $user = User::findOrFail($id)->delete();
+        return redirect()->route('users.index');
     }
 }
