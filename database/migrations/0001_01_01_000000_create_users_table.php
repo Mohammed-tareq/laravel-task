@@ -17,6 +17,8 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->string('role')->default('user');
+            $table->string('avatar')->default('https://imgs.search.brave.com/7aX0LS13C1KsIICe8UP3tJtbIoQmKZ4OWYTvOpWNDkI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9tYWxl/LWRlZmF1bHQtYW5v/bnltb3VzLXVzZXIt/aWNvbi1zaWxob3Vl/dHRlLWF2YXRhci1w/cm9maWxlLXBpY3R1/cmUtMzQwMTkxODk2/LmpwZw');
             $table->rememberToken();
             $table->timestamps();
         });
